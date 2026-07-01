@@ -1,0 +1,88 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="conteudo">
+        <h1>Gestão de Qualidade do <span class="destaque">Sono</span></h1>
+        <p>
+            Acompanhe suas noites de descanso, registre quanto tempo
+            <span class="destaque">dormiu</span> e avalie a
+            <span class="destaque">qualidade</span> do seu sono ao longo do tempo.
+        </p>
+
+        <section class="resumo">
+            <h2>Resumo</h2>
+
+            <h:outputText value="Nenhum registro ainda — comece cadastrando sua primeira noite."
+                          styleClass="vazio"
+                          rendered="#{registroSonoBean.resumo.totalNoites == 0}"/>
+
+            <h:panelGroup styleClass="cards" layout="block"
+                          rendered="#{registroSonoBean.resumo.totalNoites > 0}">
+                <h:panelGroup styleClass="card kpi" layout="block">
+                    <span class="kpi-label">Total de noites</span>
+                    <span class="kpi-valor">#{registroSonoBean.resumo.totalNoites}</span>
+                </h:panelGroup>
+
+                <h:panelGroup styleClass="card kpi" layout="block">
+                    <span class="kpi-label">Média de horas</span>
+                    <span class="kpi-valor">
+                        <h:outputText value="#{registroSonoBean.resumo.mediaHoras}">
+                            <f:convertNumber maxFractionDigits="2" locale="pt_BR"/>
+                        </h:outputText>
+                        <h:outputText value=" h"/>
+                    </span>
+                </h:panelGroup>
+
+                <h:panelGroup styleClass="card kpi" layout="block"
+                              rendered="#{registroSonoBean.resumo.qualidadePredominante != null}">
+                    <span class="kpi-label">Qualidade predominante</span>
+                    <span class="kpi-valor">
+                        <h:outputText value="#{registroSonoBean.resumo.qualidadePredominante.label}"
+                                      styleClass="#{registroSonoBean.resumo.qualidadePredominante.seloClass}"/>
+                    </span>
+                </h:panelGroup>
+
+                <h:panelGroup styleClass="card kpi" layout="block"
+                              rendered="#{registroSonoBean.resumo.maiorDuracao != null}">
+                    <span class="kpi-label">Maior duração</span>
+                    <span class="kpi-valor">
+                        <h:outputText value="#{registroSonoBean.resumo.maiorDuracao}">
+                            <f:convertNumber maxFractionDigits="2" locale="pt_BR"/>
+                        </h:outputText>
+                        <h:outputText value=" h"/>
+                    </span>
+                </h:panelGroup>
+
+                <h:panelGroup styleClass="card kpi" layout="block"
+                              rendered="#{registroSonoBean.resumo.menorDuracao != null}">
+                    <span class="kpi-label">Menor duração</span>
+                    <span class="kpi-valor">
+                        <h:outputText value="#{registroSonoBean.resumo.menorDuracao}">
+                            <f:convertNumber maxFractionDigits="2" locale="pt_BR"/>
+                        </h:outputText>
+                        <h:outputText value=" h"/>
+                    </span>
+                </h:panelGroup>
+            </h:panelGroup>
+
+            <h:panelGroup styleClass="msg-erro" layout="block"
+                          rendered="#{registroSonoBean.resumo.mediaAbaixoRecomendado}">
+                Sua média está abaixo de 7h — o mínimo recomendado para adultos.
+            </h:panelGroup>
+        </section>
+
+        <div class="cards">
+            <h:link outcome="registros" styleClass="card">
+                <h3>Registros</h3>
+                <p>Cadastre, filtre e acompanhe seus registros de sono.</p>
+            </h:link>
+
+            <h:link outcome="tags" styleClass="card">
+                <h3>Tags</h3>
+                <p>Organize seus registros com categorias personalizadas.</p>
+            </h:link>
+        </div>
+    </ui:define>
+</ui:composition>

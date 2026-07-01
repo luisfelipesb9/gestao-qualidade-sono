@@ -1,0 +1,65 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="conteudo">
+        <h1>Gestão de <span class="destaque">Tags</span></h1>
+        <p>Crie e organize categorias para classificar seus registros de sono.</p>
+
+        <div class="painel">
+            <h:form>
+                <div class="form-grid">
+                    <div class="campo">
+                        <h:outputLabel for="nome" value="Nome"/>
+                        <h:inputText id="nome" value="#{tagBean.tag.nome}"
+                                     required="true" requiredMessage="Informe o nome da tag."/>
+                        <h:message for="nome" styleClass="msg-erro"/>
+                    </div>
+
+                    <div class="campo">
+                        <h:outputLabel for="descricao" value="Descrição"/>
+                        <h:inputText id="descricao" value="#{tagBean.tag.descricao}"/>
+                        <h:message for="descricao" styleClass="msg-erro"/>
+                    </div>
+
+                    <div class="acoes">
+                        <h:commandButton value="Salvar" action="#{tagBean.salvar}"
+                                         styleClass="btn-primario"/>
+                        <h:commandButton value="Novo" action="#{tagBean.novo}"
+                                         styleClass="btn-secundario" immediate="true"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+
+        <h:outputText value="Nenhuma tag cadastrada." styleClass="vazio"
+                      rendered="#{empty tagBean.tags}"/>
+
+        <h:dataTable value="#{tagBean.tags}" var="t" styleClass="tabela"
+                     rendered="#{not empty tagBean.tags}">
+            <f:facet name="caption">Tags cadastradas</f:facet>
+
+            <h:column>
+                <f:facet name="header">Nome</f:facet>
+                <h:outputText value="#{t.nome}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Descrição</f:facet>
+                <h:outputText value="#{t.descricao}"/>
+            </h:column>
+
+            <h:column styleClass="col-acoes">
+                <f:facet name="header">Ações</f:facet>
+                <h:form style="display:inline">
+                    <h:commandButton value="Editar" action="#{tagBean.editar(t)}"
+                                     styleClass="btn-secundario" immediate="true"/>
+                    <h:commandButton value="Excluir" action="#{tagBean.excluir(t)}"
+                                     styleClass="btn-perigo"
+                                     onclick="return confirm('Excluir esta tag?')"/>
+                </h:form>
+            </h:column>
+        </h:dataTable>
+    </ui:define>
+</ui:composition>

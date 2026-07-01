@@ -1,0 +1,110 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="conteudo">
+        <h1>Registros de <span class="destaque">Sono</span></h1>
+        <p>Filtre seus registros por tag ou qualidade e gerencie suas noites.</p>
+
+        <div class="painel">
+            <h:form>
+                <div class="filtros">
+                    <div class="campo">
+                        <h:outputLabel for="filtroTag" value="Tag"/>
+                        <h:selectOneMenu id="filtroTag" value="#{registroSonoBean.filtroTagId}">
+                            <f:selectItem itemValue="#{null}" itemLabel="Todas"/>
+                            <f:selectItems value="#{registroSonoBean.tags}" var="t"
+                                           itemValue="#{t.id}" itemLabel="#{t.nome}"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="campo">
+                        <h:outputLabel for="filtroQualidade" value="Qualidade"/>
+                        <h:selectOneMenu id="filtroQualidade" value="#{registroSonoBean.filtroQualidade}">
+                            <f:selectItem itemValue="#{null}" itemLabel="Todas"/>
+                            <f:selectItems value="#{registroSonoBean.qualidades}" var="q"
+                                           itemValue="#{q}" itemLabel="#{q.label}"/>
+                        </h:selectOneMenu>
+                    </div>
+
+                    <div class="acoes">
+                        <h:commandButton value="Filtrar" action="#{registroSonoBean.filtrar}"
+                                         styleClass="btn-primario"/>
+                        <h:commandButton value="Limpar" action="#{registroSonoBean.limparFiltros}"
+                                         styleClass="botao btn-secundario"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+
+        <div class="botoes-topo">
+            <h:button value="Novo registro" outcome="registro-form" styleClass="botao btn-primario"/>
+        </div>
+
+        <h:outputText value="Nenhum registro encontrado." styleClass="vazio"
+                      rendered="#{empty registroSonoBean.registros}"/>
+
+        <h:dataTable value="#{registroSonoBean.registros}" var="r" styleClass="tabela"
+                     rendered="#{not empty registroSonoBean.registros}">
+            <f:facet name="caption">Registros de sono</f:facet>
+
+            <h:column>
+                <f:facet name="header">Dormir</f:facet>
+                <h:outputText value="#{r.dataHoraDormir}">
+                    <f:convertDateTime type="localDateTime" pattern="dd/MM/yyyy HH:mm"/>
+                </h:outputText>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Acordar</f:facet>
+                <h:outputText value="#{r.dataHoraAcordar}">
+                    <f:convertDateTime type="localDateTime" pattern="dd/MM/yyyy HH:mm"/>
+                </h:outputText>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Duração</f:facet>
+                <h:panelGroup rendered="#{r.duracaoHoras != null}">
+                    <h:outputText value="#{r.duracaoHoras}">
+                        <f:convertNumber maxFractionDigits="2" locale="pt_BR"/>
+                    </h:outputText>
+                    <h:outputText value=" h"/>
+                    <h:outputText value=" "/>
+                    <h:outputText value="#{r.faixaDuracaoLabel}" styleClass="#{r.faixaDuracaoClass}"
+                                  rendered="#{r.faixaDuracaoLabel != null}"/>
+                </h:panelGroup>
+                <h:outputText value="-" rendered="#{r.duracaoHoras == null}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Qualidade</f:facet>
+                <h:outputText value="#{r.qualidade.label}" styleClass="#{r.qualidade.seloClass}"
+                              rendered="#{r.qualidade != null}"/>
+                <h:outputText value="-" rendered="#{r.qualidade == null}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Tag</f:facet>
+                <h:outputText value="#{r.tag != null ? r.tag.nome : '-'}"/>
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Observações</f:facet>
+                <h:outputText value="#{r.observacoes}"/>
+            </h:column>
+
+            <h:column styleClass="col-acoes">
+                <f:facet name="header">Ações</f:facet>
+                <h:button value="Editar" outcome="registro-form" styleClass="botao btn-secundario">
+                    <f:param name="id" value="#{r.id}"/>
+                </h:button>
+                <h:form style="display:inline">
+                    <h:commandButton value="Excluir" action="#{registroSonoBean.excluir(r)}"
+                                     styleClass="btn-perigo"
+                                     onclick="return confirm('Excluir este registro?')"/>
+                </h:form>
+            </h:column>
+        </h:dataTable>
+    </ui:define>
+</ui:composition>

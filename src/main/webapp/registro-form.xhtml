@@ -1,0 +1,80 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:a="jakarta.faces.passthrough">
+
+    <f:metadata>
+        <f:viewParam name="id" value="#{registroSonoBean.id}"/>
+        <f:viewAction action="#{registroSonoBean.carregar}"/>
+    </f:metadata>
+
+    <ui:define name="conteudo">
+        <h1>
+            <h:outputText value="Novo" rendered="#{registroSonoBean.registro.id == null}"/>
+            <h:outputText value="Editar" rendered="#{registroSonoBean.registro.id != null}"/>
+            <span class="destaque">Registro</span>
+        </h1>
+        <p>Informe os horários, a qualidade e detalhes da sua noite de sono.</p>
+
+        <div class="painel">
+            <h:form>
+                <div class="form-grid">
+                    <div class="campo">
+                        <h:outputLabel for="dormir" value="Dormir"/>
+                        <h:inputText id="dormir" value="#{registroSonoBean.registro.dataHoraDormir}"
+                                     required="true" requiredMessage="Informe o horário de dormir."
+                                     a:type="datetime-local" a:max="#{registroSonoBean.maxDataHora}">
+                            <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd'T'HH:mm"/>
+                        </h:inputText>
+                        <h:message for="dormir" styleClass="msg-erro"/>
+                    </div>
+
+                    <div class="campo">
+                        <h:outputLabel for="acordar" value="Acordar"/>
+                        <h:inputText id="acordar" value="#{registroSonoBean.registro.dataHoraAcordar}"
+                                     required="true" requiredMessage="Informe o horário de acordar."
+                                     a:type="datetime-local">
+                            <f:convertDateTime type="localDateTime" pattern="yyyy-MM-dd'T'HH:mm"/>
+                        </h:inputText>
+                        <h:message for="acordar" styleClass="msg-erro"/>
+                    </div>
+
+                    <div class="campo">
+                        <h:outputLabel for="qualidade" value="Qualidade"/>
+                        <h:selectOneMenu id="qualidade" value="#{registroSonoBean.registro.qualidade}"
+                                         required="true" requiredMessage="Selecione a qualidade.">
+                            <f:selectItem itemValue="#{null}" itemLabel="Selecione..."/>
+                            <f:selectItems value="#{registroSonoBean.qualidades}" var="q"
+                                           itemValue="#{q}" itemLabel="#{q.label}"/>
+                        </h:selectOneMenu>
+                        <h:message for="qualidade" styleClass="msg-erro"/>
+                    </div>
+
+                    <div class="campo">
+                        <h:outputLabel for="tag" value="Tag"/>
+                        <h:selectOneMenu id="tag" value="#{registroSonoBean.tagIdSelecionado}">
+                            <f:selectItem itemValue="#{null}" itemLabel="Selecione..."/>
+                            <f:selectItems value="#{registroSonoBean.tags}" var="t"
+                                           itemValue="#{t.id}" itemLabel="#{t.nome}"/>
+                        </h:selectOneMenu>
+                        <h:message for="tag" styleClass="msg-erro"/>
+                    </div>
+
+                    <div class="campo">
+                        <h:outputLabel for="observacoes" value="Observações"/>
+                        <h:inputTextarea id="observacoes" value="#{registroSonoBean.registro.observacoes}"
+                                         a:maxlength="1000"/>
+                        <h:message for="observacoes" styleClass="msg-erro"/>
+                    </div>
+
+                    <div class="acoes">
+                        <h:commandButton value="Salvar" action="#{registroSonoBean.salvar}"
+                                         styleClass="btn-primario"/>
+                        <h:button value="Cancelar" outcome="registros" styleClass="botao btn-secundario"/>
+                    </div>
+                </div>
+            </h:form>
+        </div>
+    </ui:define>
+</ui:composition>

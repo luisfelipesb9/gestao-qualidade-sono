@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Gestão de Qualidade do Sono</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;display=swap"/>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+
+<h:body>
+    <header class="topo">
+        <div class="topo-inner">
+            <span class="marca">Gestão de Qualidade do <span class="destaque">Sono</span></span>
+            <nav class="menu">
+                <h:link outcome="index" value="Início"/>
+                <h:link outcome="registros" value="Registros"/>
+                <h:link outcome="tags" value="Tags"/>
+            </nav>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        <h:messages globalOnly="true" infoClass="msg-sucesso" errorClass="msg-erro"
+                    layout="list" styleClass="mensagens"/>
+        <ui:insert name="conteudo"/>
+    </main>
+
+    <footer class="rodape">
+        <p>Gestão de Qualidade do <span class="destaque">Sono</span> &#8212; Trabalho de Programação II</p>
+    </footer>
+</h:body>
+</html>
